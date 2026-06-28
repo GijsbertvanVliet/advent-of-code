@@ -1,9 +1,12 @@
+use crate::common::{get_all_tuples, read_file_multiple_lines};
 use std::fmt::{Display, Formatter};
-use crate::common::{get_all_tuples, get_at_index_vector, read_file_multiple_lines};
 
 pub fn get_largest_area() {
     let lines = read_file_multiple_lines("resources/day9Input.txt").unwrap();
-    let coordinates: Vec<Coordinate> = lines.into_iter().map(|line| Coordinate::from_line(&line)).collect();
+    let coordinates: Vec<Coordinate> = lines
+        .into_iter()
+        .map(|line| Coordinate::from_line(&line))
+        .collect();
     let max_area = get_biggest_area(&coordinates);
     println!("biggest area = {}", max_area);
 }
@@ -15,8 +18,7 @@ fn get_area(c1: &Coordinate, c2: &Coordinate) -> usize {
 }
 
 fn get_biggest_area(coordinates: &Vec<Coordinate>) -> usize {
-    let coordinate_index_tuples: Vec<(usize, usize)> = get_all_tuples(coordinates);
-    let coordinate_tuples: Vec<(&Coordinate, &Coordinate)> = coordinate_index_tuples.into_iter().map(|(i, j)| (get_at_index_vector(coordinates, &i), get_at_index_vector(coordinates, &j))).collect();
+    let coordinate_tuples: Vec<(&Coordinate, &Coordinate)> = get_all_tuples(coordinates);
     let mut max: usize = 0;
     for coordinate_tuple in coordinate_tuples {
         let area = get_area(coordinate_tuple.0, coordinate_tuple.1);
@@ -30,7 +32,7 @@ fn get_biggest_area(coordinates: &Vec<Coordinate>) -> usize {
 #[derive(Copy, Clone, PartialEq, Debug)]
 struct Coordinate {
     x: usize,
-    y: usize
+    y: usize,
 }
 
 impl Coordinate {
@@ -38,7 +40,7 @@ impl Coordinate {
         let mut parts = line.split(',');
         let x = parts.next().unwrap().parse::<usize>().unwrap();
         let y = parts.next().unwrap().parse::<usize>().unwrap();
-        Coordinate{x, y}
+        Coordinate { x, y }
     }
 }
 

@@ -1,4 +1,3 @@
-use std::collections::HashSet;
 use std::fmt::{Debug, Display};
 use std::fs::File;
 use std::io::{BufRead, BufReader};
@@ -21,9 +20,10 @@ pub fn read_file_one_line(file_name: &str) -> Result<String, std::io::Error> {
     Ok(result)
 }
 
-pub fn print_grid<const NR_OF_ROWS: usize, const NR_OF_COLUMNS: usize, T>(input: &[[T; NR_OF_COLUMNS]; NR_OF_ROWS])
-where
-    T : Display
+pub fn print_grid<const NR_OF_ROWS: usize, const NR_OF_COLUMNS: usize, T>(
+    input: &[[T; NR_OF_COLUMNS]; NR_OF_ROWS],
+) where
+    T: Display,
 {
     for row in input {
         print(row)
@@ -32,9 +32,9 @@ where
 
 pub fn print<const NR_OF_COLUMNS: usize, T>(input: &[T; NR_OF_COLUMNS])
 where
-    T: Display
+    T: Display,
 {
-    for char in input{
+    for char in input {
         print!("{}", char);
     }
     println!()
@@ -52,7 +52,10 @@ where
     vector.try_into().unwrap()
 }
 
-pub fn get_at_index<'a ,const EXPECTED_SIZE: usize, T>(array: &'a [T; EXPECTED_SIZE], index: &usize) -> &'a T {
+pub fn get_at_index<'a, const EXPECTED_SIZE: usize, T>(
+    array: &'a [T; EXPECTED_SIZE],
+    index: &usize,
+) -> &'a T {
     &array[*index]
 }
 
@@ -60,14 +63,21 @@ pub fn get_at_index_vector<'a, T>(vector: &'a Vec<T>, index: &usize) -> &'a T {
     &vector[*index]
 }
 
-pub fn get_all_tuples<A>(vector: &Vec<A>) -> Vec<(usize, usize)> {
-    let mut tuples: Vec<(usize, usize)> = vec!();
+pub fn get_all_tuples_indexes<A>(vector: &Vec<A>) -> Vec<(usize, usize)> {
+    let mut tuples: Vec<(usize, usize)> = vec![];
     for i in 0..vector.len() - 1 {
-        for j in (i+1)..vector.len() {
+        for j in (i + 1)..vector.len() {
             tuples.push((i, j));
         }
     }
     tuples
+}
+
+pub fn get_all_tuples<A>(vector: &Vec<A>) -> Vec<(&A, &A)> {
+    get_all_tuples_indexes(vector)
+        .into_iter()
+        .map(|(i, j)| (vector.get(i).unwrap(), vector.get(j).unwrap()))
+        .collect()
 }
 
 #[cfg(test)]
@@ -118,18 +128,18 @@ mod tests {
     #[test]
     fn create_array() {
         let array: [usize; 5] = core::array::from_fn(|x| x);
-        assert_eq!(array, [0,1,2,3,4])
+        assert_eq!(array, [0, 1, 2, 3, 4])
     }
 
     #[test]
     fn test_get_all_tuples() {
-        let tuples = get_all_tuples(& vec![1,2,3]);
-        assert_eq!(tuples, vec!((0,1), (0,2), (1,2)))
+        let tuples = get_all_tuples_indexes(&vec![1, 2, 3]);
+        assert_eq!(tuples, vec!((0, 1), (0, 2), (1, 2)))
     }
 
     #[test]
     fn test_get_at_index_vector() {
-        let vector = vec!("a", "b", "c");
+        let vector = vec!["a", "b", "c"];
         assert_eq!(get_at_index_vector(&vector, &2), &"c");
     }
 }

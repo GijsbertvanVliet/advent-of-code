@@ -1,5 +1,5 @@
 use std::fmt::{Debug, Display, Formatter};
-use crate::common::{get_all_tuples, read_file_multiple_lines};
+use crate::common::{get_all_tuples_indexes, read_file_multiple_lines};
 
 pub fn count_fresh_items() {
     let (ranges, _) = get_ranges_and_ingredients();
@@ -29,7 +29,7 @@ fn create_disjoint_ranges(ranges: &mut Vec<Range>) {
 }
 
 fn find_intersecting_ranges(ranges: &Vec<Range>) -> Option<(usize, usize)> {
-    let all_tuples = get_all_tuples(ranges);
+    let all_tuples = get_all_tuples_indexes(ranges);
     for tuple in all_tuples {
         let range1: &Range = ranges.get(tuple.0).unwrap();
         let range2: &Range = ranges.get(tuple.1).unwrap();
