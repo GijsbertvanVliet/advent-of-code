@@ -56,6 +56,20 @@ pub fn get_at_index<'a ,const EXPECTED_SIZE: usize, T>(array: &'a [T; EXPECTED_S
     &array[*index]
 }
 
+pub fn get_at_index_vector<'a, T>(vector: &'a Vec<T>, index: &usize) -> &'a T {
+    &vector[*index]
+}
+
+pub fn get_all_tuples<A>(vector: &Vec<A>) -> Vec<(usize, usize)> {
+    let mut tuples: Vec<(usize, usize)> = vec!();
+    for i in 0..vector.len() - 1 {
+        for j in (i+1)..vector.len() {
+            tuples.push((i, j));
+        }
+    }
+    tuples
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -105,5 +119,17 @@ mod tests {
     fn create_array() {
         let array: [usize; 5] = core::array::from_fn(|x| x);
         assert_eq!(array, [0,1,2,3,4])
+    }
+
+    #[test]
+    fn test_get_all_tuples() {
+        let tuples = get_all_tuples(& vec![1,2,3]);
+        assert_eq!(tuples, vec!((0,1), (0,2), (1,2)))
+    }
+
+    #[test]
+    fn test_get_at_index_vector() {
+        let vector = vec!("a", "b", "c");
+        assert_eq!(get_at_index_vector(&vector, &2), &"c");
     }
 }
