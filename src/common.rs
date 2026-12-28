@@ -74,10 +74,15 @@ pub fn get_all_tuples_indexes<A>(vector: &Vec<A>) -> Vec<(usize, usize)> {
 }
 
 pub fn get_all_tuples<A>(vector: &Vec<A>) -> Vec<(&A, &A)> {
+    let add_one: fn(u32) -> u32 = |x: u32| -> u32 { x + 1 };
     get_all_tuples_indexes(vector)
         .into_iter()
         .map(|(i, j)| (vector.get(i).unwrap(), vector.get(j).unwrap()))
         .collect()
+}
+
+pub fn exists<A>(vector: &[A], predicate: impl FnMut(&A) -> bool) -> bool {
+    vector.iter().any(predicate)
 }
 
 #[cfg(test)]
@@ -141,5 +146,14 @@ mod tests {
     fn test_get_at_index_vector() {
         let vector = vec!["a", "b", "c"];
         assert_eq!(get_at_index_vector(&vector, &2), &"c");
+    }
+
+    #[test]
+    fn return_if_element_exists() {
+        let vector = vec!["a", "b", "c"];
+        let a_exists = exists(&vector, |el| el.starts_with("a"));
+        let z_exists = exists(&vector, |el| el.starts_with("z"));
+        assert_eq!(a_exists, true);
+        assert_eq!(z_exists, false);
     }
 }
